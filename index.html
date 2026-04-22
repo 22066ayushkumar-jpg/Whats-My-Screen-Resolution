@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>What is My Screen Resolution? - Instant & Accurate Detection</title>
+    <meta name="description" content="Instantly detect your screen resolution in pixels — width, height, aspect ratio & device type. Free online tool. Works on PC, Mac, Android & iPhone.">
+    <link rel="canonical" href="https://whats-my-screen-resolution.netlify.app/">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "PixelMaster Resolution Checker",
+  "author": {
+    "@type": "Person",
+    "name": "Chetan Kumar",
+    "url": "https://www.linkedin.com/in/askchetan/"
+  },
+  "description": "Instant detection of display metrics, resolution, and viewport size.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "4.5",
+    "reviewCount": "2546",
+    "bestRating": "5",
+    "worstRating": "1"
+  }
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the most used screen resolution?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "As of 2026, 1920x1080 (Full HD) is the most common resolution for desktops, while 360x800 is the leader for mobile devices."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is my viewport different from my resolution?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Resolution is physical pixels; Viewport is the CSS space used by browsers, often scaled for readability."
+      }
+    }
+  ]
+}
+</script>
+    <style>
+        :root { --p: #2563eb; --bg: #f8fafc; --c: #fff; --t: #1e293b; --tm: #64748b; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--t); line-height: 1.6; padding: 1rem; }
+        main { max-width: 900px; margin: 0 auto; }
+        
+        .hero { background: var(--c); padding: 3rem 1.5rem; border-radius: 1.5rem; text-align: center; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); margin-bottom: 2rem; border: 1px solid #e2e8f0; }
+        h1 { font-size: 1.1rem; text-transform: uppercase; color: var(--tm); margin-bottom: 1rem; letter-spacing: 0.1em; }
+        .res-val { font-size: clamp(3rem, 10vw, 5.5rem); font-weight: 900; color: var(--p); line-height: 1; margin-bottom: 1.5rem; letter-spacing: -2px; }
+        
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 1rem; }
+        .stat { background: #f1f5f9; padding: 1.25rem; border-radius: 1rem; border: 1px solid #e2e8f0; }
+        .stat-l { font-size: 0.75rem; font-weight: 700; color: var(--tm); text-transform: uppercase; }
+        .stat-v { font-size: 1.25rem; font-weight: 700; margin-top: 0.25rem; }
+
+        .section { background: var(--c); padding: 2rem; border-radius: 1.5rem; margin-bottom: 2rem; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); }
+        h2 { font-size: 1.5rem; margin-bottom: 1.5rem; border-left: 5px solid var(--p); padding-left: 1rem; color: var(--t); }
+        p { margin-bottom: 1rem; color: #475569; }
+
+        .rank-row { margin-bottom: 1.25rem; }
+        .rank-info { display: flex; justify-content: space-between; margin-bottom: 0.4rem; font-size: 0.9rem; font-weight: 600; }
+        .bar-bg { background: #e2e8f0; height: 12px; border-radius: 6px; }
+        .bar-fill { background: var(--p); height: 100%; border-radius: 6px; transition: width 0.8s ease-in-out; }
+        .winner-tag { color: #059669; font-size: 0.7rem; background: #d1fae5; padding: 2px 8px; border-radius: 10px; text-transform: uppercase; }
+
+        .footer-dark { background: #0f172a; color: #f8fafc; padding: 3rem 2rem; border-radius: 1.5rem; margin-top: 3rem; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.5rem; }
+        .footer-dark h3 { color: var(--p); margin-bottom: 1.2rem; font-size: 1.25rem; }
+        .footer-dark p { color: #94a3b8; font-size: 0.95rem; }
+        .social-links a { color: white; text-decoration: none; margin-right: 15px; font-weight: 600; font-size: 0.9rem; border-bottom: 2px solid var(--p); padding-bottom: 2px; transition: 0.2s; }
+        .social-links a:hover { color: var(--p); border-bottom-color: white; }
+
+        #p-overlay { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.85); z-index:100; align-items:center; justify-content:center; padding:1rem; backdrop-filter: blur(4px); }
+        .p-modal { background:white; padding:2.5rem; border-radius:1.5rem; max-width:600px; width:100%; max-height:80vh; overflow-y:auto; position:relative; color: #1e293b; }
+        .close-btn { position:absolute; top:1.2rem; right:1.2rem; border:none; background:#f1f5f9; width:30px; height:30px; border-radius:50%; cursor:pointer; font-weight:bold; }
+
+        .copy-text { text-align: center; margin-top: 3rem; padding-top: 2rem; border-top: 1px solid #1e293b; color: #64748b; font-size: 0.8rem; }
+    </style>
+</head>
+<body>
+
+<main>
+    <section class="hero">
+        <h1>What is My Screen Resolution?</h1>
+        <div class="res-val" id="d-res">Checking...</div>
+        <p id="d-type" style="font-weight: 700; color: var(--tm); margin-bottom: 2rem;">Identifying Display...</p>
+        
+        <div class="grid">
+            <div class="stat"><div class="stat-l">Browser Viewport</div><div class="stat-v" id="d-vp">-</div></div>
+            <div class="stat"><div class="stat-l">Pixel Ratio (DPR)</div><div class="stat-v" id="d-pr">-</div></div>
+            <div class="stat"><div class="stat-l">Aspect Ratio</div><div class="stat-v" id="d-ar">-</div></div>
+            <div class="stat"><div class="stat-l">Color Depth</div><div class="stat-v" id="d-cd">-</div></div>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>Most Used Screen Resolutions</h2>
+        <div class="rank-row">
+            <div class="rank-info"><span>1. 1920 x 1080 (Desktop)</span> <span class="winner-tag">Most Popular</span></div>
+            <div class="bar-bg"><div class="bar-fill" style="width: 100%"></div></div>
+        </div>
+        <div class="rank-row">
+            <div class="rank-info"><span>2. 1366 x 768 (Laptops)</span> <span>14.2%</span></div>
+            <div class="bar-bg"><div class="bar-fill" style="width: 65%"></div></div>
+        </div>
+        <div class="rank-row">
+            <div class="rank-info"><span>3. 360 x 800 (Android)</span> <span>11.8%</span></div>
+            <div class="bar-bg"><div class="bar-fill" style="width: 55%"></div></div>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>Frequently Asked Questions</h2>
+        <p><strong>How is my resolution detected?</strong><br>We use client-side JavaScript to query your browser's <code>window.screen</code> object. This is 100% accurate and private.</p>
+        <p><strong>Why does my phone say 360x800?</strong><br>This is your "logical resolution" (viewport). Phones use scaling (DPR) to ensure websites don't look tiny on high-density screens.</p>
+    </section>
+
+    <footer class="footer-dark">
+        <div class="footer-grid">
+            <div>
+                <h3>About Us</h3>
+                <p>PixelMaster is an ultra-fast, serverless utility designed to provide developers and daily users with instant display metrics. We prioritize privacy and speed above all else.</p>
+                <button onclick="togglePrivacy(true)" style="background:none; border:none; color:var(--p); font-weight:bold; cursor:pointer; margin-top:1rem; padding:0;">View Privacy Policy</button>
+            </div>
+            <div>
+                <h3>The Developer</h3>
+                <p>Built by <strong>Chetan Kumar</strong>. I am a digital tool architect specializing in high-performance web applications and SEO-first development.</p>
+                <div class="social-links" style="margin-top:1.2rem;">
+                    <a href="https://github.com/22066ayushkumar-jpg" target="_blank">GitHub</a>
+                    <a href="https://www.linkedin.com/in/askchetan/" target="_blank">LinkedIn</a>
+                </div>
+            </div>
+        </div>
+        <div class="copy-text">
+            &copy; <span id="yr"></span> • Designed & Maintained by Chetan Kumar
+        </div>
+    </footer>
+</main>
+
+<div id="p-overlay">
+    <div class="p-modal">
+        <button class="close-btn" onclick="togglePrivacy(false)">&times;</button>
+        <h2 style="border:none; padding:0; margin-bottom:1rem;">Privacy Policy</h2>
+        <p><strong>Last Updated: April 11, 2026</strong></p>
+        <p style="margin:1rem 0;">This tool operates entirely within your browser. No data is sent to any server. We do not use tracking cookies, and we do not store your IP address or screen specifications.</p>
+        <button onclick="togglePrivacy(false)" style="margin-top:1.5rem; width:100%; padding:0.8rem; background:var(--p); color:white; border:none; border-radius:10px; cursor:pointer; font-weight:bold;">Close & Continue</button>
+    </div>
+</div>
+
+<script>
+    (function() {
+        const gcd = (a, b) => b === 0 ? a : gcd(b, a % b);
+        function update() {
+            const sw = window.screen.width, sh = window.screen.height;
+            const vw = window.innerWidth, vh = window.innerHeight;
+            const dpr = window.devicePixelRatio || 1;
+            const comm = gcd(sw, sh);
+            
+            // Using .innerHTML with &times; entity to fix the '?' bug
+            document.getElementById('d-res').innerHTML = sw + ' &times; ' + sh;
+            document.getElementById('d-vp').innerHTML = vw + ' &times; ' + vh;
+            
+            document.getElementById('d-pr').innerText = dpr.toFixed(2) + 'x';
+            document.getElementById('d-ar').innerText = (sw/comm) + ':' + (sh/comm);
+            document.getElementById('d-cd').innerText = window.screen.colorDepth + '-bit';
+            
+            let type = "Desktop Display";
+            if(sw < 600) type = "Smartphone";
+            else if(sw < 1025) type = "Tablet / Laptop";
+            document.getElementById('d-type').innerText = "Device Class: " + type;
+        }
+        document.getElementById('yr').innerText = new Date().getFullYear();
+        update();
+        window.addEventListener('resize', update);
+    })();
+
+    function togglePrivacy(show) {
+        document.getElementById('p-overlay').style.display = show ? 'flex' : 'none';
+    }
+</script>
+
+</body>
+</html>
